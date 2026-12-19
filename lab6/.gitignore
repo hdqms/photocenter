@@ -1,0 +1,8 @@
+.env
+storage/
+reports/
+.env
+mintty*.png
+reports/screens/
+reports/screens_cropped/
+reports/*.docx

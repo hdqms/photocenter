@@ -1,0 +1,17 @@
+user	host	plugin
+app_sec	%	caching_sha2_password
+root	%	caching_sha2_password
+mysql.infoschema	localhost	caching_sha2_password
+mysql.session	localhost	caching_sha2_password
+mysql.sys	localhost	caching_sha2_password
+root	localhost	caching_sha2_password
+Grants for app_sec@%
+GRANT USAGE ON *.* TO `app_sec`@`%`
+GRANT SELECT, INSERT ON `secdemo`.`messages` TO `app_sec`@`%`
+GRANT SELECT ON `secdemo`.`students` TO `app_sec`@`%`
+GRANT SELECT, UPDATE ON `secdemo`.`users` TO `app_sec`@`%`
+Variable_name	Value
+local_infile	OFF
+require_secure_transport	OFF
+secure_file_priv	/var/lib/mysql-files/
+version	8.0.46
