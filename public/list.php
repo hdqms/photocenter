@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../src/auth.php';
+require_login();
 
 require_once __DIR__ . '/../src/db.php';
 require_once __DIR__ . '/../src/functions.php';
@@ -81,7 +82,7 @@ $records = $stmt->fetchAll();
     <?php endif; ?>
 
     
-<div class="toolbar">
+<?php if (can_manage($key)): ?><div class="toolbar">
 
     <a href="form.php?entity=<?= e($key) ?>"
        class="add-btn">
@@ -97,7 +98,7 @@ $records = $stmt->fetchAll();
 
     <?php endif; ?>
 
-</div>
+</div><?php endif; ?>
 
 
     <table>
@@ -109,7 +110,7 @@ $records = $stmt->fetchAll();
                     <th><?= e($field['label']) ?></th>
                 <?php endforeach; ?>
 
-                <th>Дії</th>
+                <?php if (can_manage($key)): ?><th>Дії</th><?php endif; ?>
             </tr>
         </thead>
 
@@ -117,7 +118,7 @@ $records = $stmt->fetchAll();
 
             <?php if (empty($records)): ?>
                 <tr>
-                    <td colspan="<?= count($fields) + 2 ?>">
+                    <td colspan="<?= count($fields) + (can_manage($key) ? 2 : 1) ?>">
                         Записів не знайдено.
                     </td>
                 </tr>
@@ -143,7 +144,7 @@ $records = $stmt->fetchAll();
             <?php endforeach; ?>
 
 
-                    <td>
+                    <?php if (can_manage($key)): ?><td>
                         <a class="edit-btn"
                            href="form.php?entity=<?= e($key) ?>&amp;id=<?= e($record[$pk]) ?>">
                             Редагувати
@@ -167,7 +168,7 @@ $records = $stmt->fetchAll();
                                 Видалити
                             </button>
                         </form>
-                    </td>
+                    </td><?php endif; ?>
                 </tr>
             <?php endforeach; ?>
 

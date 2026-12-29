@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../src/auth.php';
+require_manage('roles');
 
 require_once __DIR__ . '/../src/db.php';
 require_once __DIR__ . '/../src/functions.php';

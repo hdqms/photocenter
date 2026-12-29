@@ -1,5 +1,7 @@
 <?php
-session_start();
+require_once __DIR__ . '/../src/auth.php';
+require_login();
+$canManage = can_manage('clients');
 
 require_once __DIR__ . '/../src/db.php';
 require_once __DIR__ . '/../src/functions.php';
@@ -91,9 +93,9 @@ $clients = $stmt->fetchAll();
         Скинути
     </a>
 
-    <a href="client_form.php" class="add-btn">
+    <?php if ($canManage): ?><a href="client_form.php" class="add-btn">
     Додати клієнта
-    </a>
+    </a><?php endif; ?>
 
 </form>
 
@@ -104,7 +106,7 @@ $clients = $stmt->fetchAll();
                 <th>ПІБ</th>
                 <th>Телефон</th>
                 <th>Дата народження</th>
-                <th>Дії</th>
+                <?php if ($canManage): ?><th>Дії</th><?php endif; ?>
             </tr>
         </thead>
 
@@ -112,7 +114,7 @@ $clients = $stmt->fetchAll();
             
         <?php if (empty($clients)): ?>
             <tr>
-                <td colspan="5">Клієнтів не знайдено.</td>
+                <td colspan="<?= $canManage ? 5 : 4 ?>">Клієнтів не знайдено.</td>
             </tr>
         <?php endif; ?>
 
@@ -134,7 +136,7 @@ $clients = $stmt->fetchAll();
                         <?= e($client['birth_date'] ?? '—') ?>
                     </td>
 
-                    <td>
+                    <?php if ($canManage): ?><td>
                        
                     <a href="client_edit.php?id=<?= e($client['client_id']) ?>"
                     class="edit-btn">
@@ -162,7 +164,7 @@ $clients = $stmt->fetchAll();
 
                         </form>
 
-                    </td>
+                    </td><?php endif; ?>
                 </tr>
             <?php endforeach; ?>
         </tbody>

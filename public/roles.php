@@ -1,5 +1,7 @@
 <?php
-session_start();
+require_once __DIR__ . '/../src/auth.php';
+require_login();
+$canManage = can_manage('roles');
 
 require_once __DIR__ . '/../src/db.php';
 require_once __DIR__ . '/../src/functions.php';
@@ -82,9 +84,9 @@ $roles = $stmt->fetchAll();
             Скинути
         </a>
 
-        <a href="role_form.php" class="add-btn">
+        <?php if ($canManage): ?><a href="role_form.php" class="add-btn">
             Додати посаду
-        </a>
+        </a><?php endif; ?>
     </form>
 
     <table>
@@ -93,7 +95,7 @@ $roles = $stmt->fetchAll();
                 <th>ID</th>
                 <th>Назва посади</th>
                 <th>Опис</th>
-                <th>Дії</th>
+                <?php if ($canManage): ?><th>Дії</th><?php endif; ?>
             </tr>
         </thead>
 
@@ -101,7 +103,7 @@ $roles = $stmt->fetchAll();
 
             <?php if (empty($roles)): ?>
                 <tr>
-                    <td colspan="4">
+                    <td colspan="<?= $canManage ? 4 : 3 ?>">
                         Посад не знайдено.
                     </td>
                 </tr>
@@ -117,7 +119,7 @@ $roles = $stmt->fetchAll();
                         <?= e($role['description'] ?? '—') ?>
                     </td>
 
-                    <td>
+                    <?php if ($canManage): ?><td>
                         <a class="edit-btn"
                            href="role_form.php?id=<?= e($role['role_id']) ?>">
                             Редагувати
@@ -140,7 +142,7 @@ $roles = $stmt->fetchAll();
                                 Видалити
                             </button>
                         </form>
-                    </td>
+                    </td><?php endif; ?>
                 </tr>
             <?php endforeach; ?>
 
