@@ -8,6 +8,7 @@
 
 .vscode/
 .idea/
+backups/
 
 Thumbs.db
 .DS_Store
