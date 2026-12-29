@@ -249,3 +249,83 @@ th {
     width: auto;
     margin: 0;
 }
+.auth-main {
+    max-width: 520px;
+}
+
+.auth-hint {
+    margin-top: 20px;
+    padding: 12px 15px;
+    background-color: #f4f6f9;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.auth-hint ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+}
+
+.nav-user {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ecf0f1;
+    font-size: 14px;
+}
+
+.nav-logout-btn {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background-color: #f4f6f9;
+    border: 1px solid #dce1e7;
+    border-radius: 6px;
+    padding: 14px 16px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: bold;
+    color: #26384a;
+}
+
+.receipt-box {
+    max-width: 760px;
+}
+
+.receipt-total {
+    text-align: right;
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: white;
+    }
+    main.receipt-box {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+    }
+}
